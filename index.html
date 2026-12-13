@@ -354,3 +354,495 @@
 
 <script>
   const PHONE_WHATSAPP = "420724293086"; // Vaše číslo ve formátu 420...
+13:08
+Poslali jste
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoPéče Kladno – Čištění interiéru a péče o auto</title>
+  <style>
+    :root {
+      --primary: #16a34a;
+      --primary-dark: #15803d;
+      --primary-light: #f0fdf4;
+      --dark: #0f172a;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --bg: #f8fafc;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Horní lišta */
+    .navbar {
+      background-color: var(--dark);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand span {
+      color: #4ade80;
+    }
+
+    .nav-cta {
+      background-color: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    /* Hero sekce */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 44px 20px 56px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(74, 222, 128, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      max-width: 620px;
+      margin: 0 auto 14px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 15px;
+      max-width: 540px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-primary {
+      background-color: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+
+    .btn-hero-secondary {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Hlavní kontejner */
+    .wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Výhody (3 karty) */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: -28px;
+      margin-bottom: 36px;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .feature-icon {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .feature-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Nadpisy sekcí */
+    .block-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .block-header h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .block-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Jak to funguje */
+    .steps {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 36px;
+    }
+
+    .step-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .step-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-num {
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      border: 1px solid #bbf7d0;
+    }
+
+    .step-text h4 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .step-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Kalkulačka */
+    .calc-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      margin-bottom: 36px;
+    }
+
+    .category-badge {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin: 14px 0 10px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 18px 0 8px;
+      display: block;
+      color: var(--dark);
+    }
+
+    .req {
+      color: #ef4444;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .service-item:hover {
+      border-color: #94a3b8;
+    }
+
+    .service-item.active {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+    }
+
+    .service-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-right: 10px;
+    }
+
+    .service-left input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .service-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .service-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .service-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--dark);
+      background: #fff;
+      outline: none;
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Souhrn ceny */
+    .summary-box {
+      background-color: var(--primary-light);
+      border: 1.5px solid #86efac;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 22px;
+    }
+
+    .summary-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+    }
+
+    .summary-list {
+      font-size: 13px;
+      color: #334155;
+      margin-top: 6px;
+    }
+
+    .summary-amount {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 4px 0;
+    }
+
+    .summary-hint {
+      font-size: 11px;
+      color: #475569;
+    }
+
+    .btn-order-wa {
+      display: block;
+      width: 100%;
+      background-color: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+
+    .btn-order-wa:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .alt-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-alt {
+      background-color: #e2e8f0;
+      color: var(--dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 13px 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-alt:hover {
+      background-color: #cbd5e1;
+    }
+
+    /* FAQ */
+    .faq-section {
+      margin-bottom: 40px;
+    }
+
+    details {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--dark);
+    }
+
+    details p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Patička */
+    footer {
+      background-color: var(--dark);
+      color: #94a3b8;
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    footer strong {
+      color: #f8fafc;
+    }
+
+    footer p {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand">AutoPéče <span>Kladno</span></div>
+  <a href="#kalkulacka" class="nav-cta">Spočítat cenu</a>
+</nav>
+
+<header class="hero">
+  <div class="badge">Kladno • Unhošť • Hostivice • Praha-západ</div>
+  <h1>Dokonale čistý interiér a lehká údržba vašeho auta</h1>
+  <p>Důkladné luxování, mytí oken beze šmouh, hloubkové tepování sedaček, renovace zažloutlých světel i rychlá údržba. Přijedeme k vám nebo auto vyzvedneme.</p>
