@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Šup TO | Expresní přeprava balíků po Praze i celé ČR</title>
+  <style>
+    :root {
+      --primary: #1b3b6f;
+      --primary-dark: #12284c;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding: 16px; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 520px; background: var(--card); border-radius: 20px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); overflow: hidden; }
+    .header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; padding: 24px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .badge::before { content: ""; width: 7px; height: 7px; background: #4ade80; border-radius: 50%; }
+    .header h1 { font-size: 32px; font-weight: 800; margin-bottom: 4px; }
+    .header p { font-size: 14px; color: #cbd5e1; line-height: 1.4; }
+    .van-icon { width: 84px; height: 64px; flex-shrink: 0; }
+    .info-box { background: #eff6ff; border-left: 4px solid #3b82f6; margin: 20px 20px 0; padding: 12px 14px; border-radius: 10px; font-size: 13.5px; line-height: 1.5; color: #1e3a8a; }
+    .form-body { padding: 20px; }
+    .form-group { margin-bottom: 16px; position: relative; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 440px) { .form-row { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    label span { color: #ef4444; }
+    input, select, textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 15px; color: var(--text); background: #fff; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+    textarea { resize: vertical; min-height: 76px; }
+    .suggestions { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1.5px solid #3b82f6; border-top: none; border-radius: 0 0 12px 12px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12); z-index: 100; max-height: 220px; overflow-y: auto; display: none; }
+    .suggestion-item { padding: 10px 14px; font-size: 14px; cursor: pointer; border-bottom: 1px solid #f1f5f9; line-height: 1.35; }
+    .suggestion-item:last-child { border-bottom: none; }
+    .suggestion-item:hover { background: #eff6ff; color: var(--primary); }
+    .suggestion-sub { display: block; font-size: 12px; color: var(--muted); }
+    .hidden { display: none; }
+    .price-box { background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 14px; padding: 16px; text-align: center; margin: 20px 0; }
+    .price-box.active { background: #f0fdf4; border: 1.5px solid #22c55e; }
+    .price-title { font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+    .price-info { font-size: 13px; color: #475569; margin-bottom: 8px; line-height: 1.4; }
+    .price-amount { font-size: 28px; font-weight: 800; color: var(--primary); margin: 6px 0; }
+    .price-box.active .price-amount { color: #15803d; }
+    .price-rules { font-size: 12px; color: var(--muted); line-height: 1.45; margin-top: 8px; }
+    .btn-whatsapp { width: 100%; background: var(--accent); color: #fff; border: none; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+    .btn-whatsapp:hover { background: var(--accent-hover); }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; border: none; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; display: inline-block; }
+    .footer { text-align: center; padding: 14px 20px 20px; font-size: 12.5px; color: var(--muted); border-top: 1px solid #f1f5f9; }
+    .footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <div class="badge">PŘIPRAVEN K VÝJEZDU</div>
+      <h1>Šup TO</h1>
+      <p>Rychlá přeprava balíků<br>po Praze i celé ČR.</p>
+    </div>
+    <svg class="van-icon" viewBox="0 0 100 70" fill="none">
+      <rect x="6" y="14" width="56" height="38" rx="6" fill="#3B82F6"/>
+      <path d="M62 24H80L92 38V52H62V24Z" fill="#60A5FA"/>
+      <path d="M66 28H78L86 38H66V28Z" fill="#DBEAFE"/>
+      <rect x="18" y="22" width="18" height="16" rx="2" fill="#FACC15"/>
+      <path d="M27 22V38M18 30H36" stroke="#B45309" stroke-width="2"/>
+      <circle cx="24" cy="54" r="9" fill="#0F172A" stroke="#fff" stroke-width="3"/>
+      <circle cx="76" cy="54" r="9" fill="#0F172A" stroke="#fff" stroke-width="3"/>
+    </svg>
+  </div>
+  <div class="info-box">
+    <strong>Co vozím:</strong> Balíky, krabice, dokumenty či zásilky na Zásilkovnu/Poštu. Max. do velikosti kufru osobního auta (cca do 15 kg / 3 krabice).
+  </div>
+  <div class="form-body">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Vaše jméno <span>*</span></label>
+        <input type="text" id="name" placeholder="Např. Jan Novák" required />
+      </div>
+      <div class="form-group">
+        <label for="phone">Telefonní číslo <span>*</span></label>
+        <input type="tel" id="phone" placeholder="Např. 777 123 456" required />
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="pickup">Odkud balík vyzvednout? <span>*</span></label>
+      <input type="text" id="pickup" placeholder="Začněte psát ulici, č.p., město..." autocomplete="off" required />
+      <div id="pickup-suggestions" class="suggestions"></div>
+    </div>
+    <div class="form-group">
+      <label for="dropoff">Kam balík doručit? <span>*</span></label>
+      <input type="text" id="dropoff" placeholder="Začněte psát ulici, č.p., město..." autocomplete="off" required />
+      <div id="dropoff-suggestions" class="suggestions"></div>
+    </div>
+    <div class="form-group">
+      <label for="when">Kdy potřebujete vyzvednout?</label>
+      <select id="when">
+        <option value="express">Ihned (expresně)</option>
+        <option value="tomorrow">Zítra</option>
+        <option value="custom">Jiný termín</option>
+      </select>
+    </div>
+    <div class="form-group hidden" id="tomorrow-time-group">
+      <label for="tomorrow-time">Přibližný čas vyzvednutí zítra <span>*</span></label>
+      <input type="time" id="tomorrow-time" value="09:00" />
+    </div>
+    <div class="form-group hidden" id="custom-datetime-group">
+      <label for="custom-datetime">Vyberte datum a čas vyzvednutí <span>*</span></label>
+      <input type="datetime-local" id="custom-datetime" />
+    </div>
+    <div class="form-group">
+      <label for="note">Popis balíku (počet, rozměry, poznámka)</label>
+      <textarea id="note" placeholder="Např. 2 menší krabice, křehké, kód ke vchodu..."></textarea>
+    </div>
+    <div class="price-box" id="price-box">
+      <div class="price-title">Vypočítaná trasa a cena</div>
+      <div class="price-info" id="route-summary">Vyberte obě adresy z našeptávače pro automatický výpočet kilometrů a ceny.</div>
+      <div class="price-amount" id="price-amount">—</div>
+      <div class="price-rules">
+        Pražské trasy paušál <strong>250 Kč</strong> • mimo Prahu <strong>22 Kč/km</strong> (min. 350 Kč) • expres <strong>+ 100 Kč</strong><br>
+        Platba hotově nebo QR kódem při předání
+      </div>
+    </div>
+    <button type="button" class="btn-whatsapp" onclick="sendOrder('whatsapp')">Objednat přes WhatsApp</button>
+    <div class="btn-row">
+      <button type="button" class="btn-secondary" onclick="sendOrder('email')">Poslat e-mailem</button>
+      <a href="tel:+420724293086" class="btn-secondary">Zavolat 724 293 086</a>
+    </div>
+  </div>
