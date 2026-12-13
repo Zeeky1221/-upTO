@@ -140,7 +140,7 @@
 
 <script>
   const P = "https:" + "//";
-  const H1 = "photon" + ".komoot" + ".io";
+  const HOST_NOM = "nominatim" + ".openstreetmap" + ".org";
   const H2 = "router" + ".project-osrm" + ".org";
   const H3 = "wa" + ".me";
   const EM = "Vojtechstepa" + "@" + "seznam.cz";
@@ -165,32 +165,30 @@
         return;
       }
 
-      timeout = setTimeout(async function() {
+    timeout = setTimeout(async function() {
         try {
-const url = P + H1 + "/api/?q=" + encodeURIComponent(query) + "&limit=15&lat=50.14&lon=14.10&bbox=12.09,48.55,18.87,51.06";
+          const url = P + HOST_NOM + "/search?format=json&addressdetails=1&countrycodes=cz&limit=8&q=" + encodeURIComponent(query);
+          const res = await fetch(url);
           const data = await res.json();
 
           list.innerHTML = "";
-          if (!data.features || data.features.length === 0) {
+          if (!data || data.length === 0) {
             list.style.display = "none";
             return;
           }
 
-          data.features.forEach(function(feature) {
-            const p = feature.properties;
-            const coords = feature.geometry.coordinates;
-
-            const streetPart = [p.street || p.name, p.housenumber].filter(Boolean).join(" ");
-            const cityPart = [p.postcode, p.city || p.town || p.village || p.county].filter(Boolean).join(" ");
-            const fullAddress = [streetPart, cityPart].filter(Boolean).join(", ");
-
-            if (!fullAddress) return;
+          data.forEach(function(place) {
+            const a = place.address || {};
+            const streetPart = [a.road || a.pedestrian || a.suburb || a.village, a.house_number].filter(Boolean).join(" ");
+            const cityName = a.city || a.town || a.village || a.municipality || "";
+            const cityPart = [a.postcode, cityName].filter(Boolean).join(" ");
+            const fullAddress = [streetPart, cityPart].filter(Boolean).join(", ") || place.display_name;
 
             const item = document.createElement("div");
             item.className = "suggestion-item";
 
             const strongEl = document.createElement("strong");
-            strongEl.textContent = streetPart || cityPart;
+            strongEl.textContent = streetPart || cityName || fullAddress;
             const spanEl = document.createElement("span");
             spanEl.className = "suggestion-sub";
             spanEl.textContent = cityPart;
@@ -202,13 +200,11 @@ const url = P + H1 + "/api/?q=" + encodeURIComponent(query) + "&limit=15&lat=50.
               input.value = fullAddress;
               list.style.display = "none";
 
-              const cityLower = (p.city || p.town || p.county || fullAddress).toLowerCase();
-              const isPrague = cityLower.includes("praha") || cityLower.includes("prague");
-
+              const isPrague = cityName.toLowerCase().includes("praha") || fullAddress.toLowerCase().includes("praha");
               locations[type] = {
                 address: fullAddress,
-                lon: coords[0],
-                lat: coords[1],
+                lon: parseFloat(place.lon),
+                lat: parseFloat(place.lat),
                 isPrague: isPrague
               };
 
@@ -222,82 +218,9 @@ const url = P + H1 + "/api/?q=" + encodeURIComponent(query) + "&limit=15&lat=50.
         } catch (e) {
           console.error(e);
         }
-      }, 300);
-    });
-
-    document.addEventListener("click", function(e) {
-      if (e.target !== input && !list.contains(e.target)) {
-        list.style.display = "none";
-      }
-    });
-  }
-
-  setupAutocomplete("pickup", "pickup-suggestions", "pickup");
-  setupAutocomplete("dropoff", "dropoff-suggestions", "dropoff");
-
-  const whenSelect = document.getElementById("when");
-  const tomorrowGroup = document.getElementById("tomorrow-time-group");
-  const customGroup = document.getElementById("custom-datetime-group");
-
-  whenSelect.addEventListener("change", function() {
-    tomorrowGroup.classList.add("hidden");
-    customGroup.classList.add("hidden");
-
-    if (whenSelect.value === "tomorrow") {
-      tomorrowGroup.classList.remove("hidden");
-    } else if (whenSelect.value === "custom") {
-      customGroup.classList.remove("hidden");
-    }
-    calculateRoute();
-  });
-
-  async function calculateRoute() {
-    const priceBox = document.getElementById("price-box");
-    const summaryEl = document.getElementById("route-summary");
-    const amountEl = document.getElementById("price-amount");
-
-    if (!locations.pickup || !locations.dropoff) {
-      calculatedDistanceKm = null;
-      calculatedPriceCzk = null;
-      priceBox.classList.remove("active");
-      summaryEl.textContent = "Vyberte obě adresy z našeptávače pro automatický výpočet kilometrů a ceny.";
-      amountEl.textContent = "—";
-      return;
-    }
-
-    summaryEl.textContent = "Počítám délku trasy...";
-
-    try {
-      const osrmUrl = P + H2 + "/route/v1/driving/" + locations.pickup.lon + "," + locations.pickup.lat + ";" + locations.dropoff.lon + "," + locations.dropoff.lat + "?overview=false";
-      const res = await fetch(osrmUrl);
-      const data = await res.json();
-
-      if (data.routes && data.routes.length > 0) {
-        const meters = data.routes[0].distance;
-        const km = Math.max(1, Math.round((meters / 1000) * 10) / 10);
-        calculatedDistanceKm = km;
-
-        const bothInPrague = locations.pickup.isPrague && locations.dropoff.isPrague;
-        const isExpress = whenSelect.value === "express";
-        let basePrice = 0;
-        let routeTypeText = "";
-
-        if (bothInPrague) {
-          basePrice = 250;
-          routeTypeText = "Trasa po Praze (" + km + " km) – paušál 250 Kč";
-        } else {
-          basePrice = Math.max(350, Math.round(km * 22));
-          routeTypeText = "Trasa mimo Prahu (" + km + " km × 22 Kč, min. 350 Kč)";
-        }
-
-        const expressFee = isExpress ? 100 : 0;
-        const total = basePrice + expressFee;
-        calculatedPriceCzk = total;
-
-        priceBox.classList.add("active");
-        summaryEl.textContent = routeTypeText + (isExpress ? " + 100 Kč expres" : "");
-        amountEl.textContent = total + " Kč";
-      } else {
+      }, 350);
+a.city
+a.city
         throw new Error("Trasa nenalezena");
       }
     } catch (e) {
