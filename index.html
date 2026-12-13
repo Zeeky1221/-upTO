@@ -140,9 +140,10 @@
 
 <script>
   const P = "https:" + "//";
-  const HOST_NOM = "nominatim" + ".openstreetmap" + ".org";
-  const H2 = "router" + ".project-osrm" + ".org";
-  const H3 = "wa" + ".me";
+  const HOST_ARC = "geocode" + ".arcgis" + ".com";
+  const ARC_BASE = P + HOST_ARC + "/arcgis/rest/services/World/GeocodeServer";
+  const HOST_OSRM = "router" + ".project-osrm" + ".org";
+  const HOST_WA = "wa" + ".me";
   const EM = "Vojtechstepa" + "@" + "seznam.cz";
 
   const locations = { pickup: null, dropoff: null };
@@ -165,62 +166,148 @@
         return;
       }
 
-    timeout = setTimeout(async function() {
+      list.innerHTML = "<div class='suggestion-item' style='color:#64748b;'>Hledám adresu...</div>";
+      list.style.display = "block";
+
+      timeout = setTimeout(async function() {
         try {
-          const url = P + HOST_NOM + "/search?format=json&addressdetails=1&countrycodes=cz&limit=8&q=" + encodeURIComponent(query);
-          const res = await fetch(url);
+          const suggestUrl = ARC_BASE + "/suggest?text=" + encodeURIComponent(query) + "&countryCode=CZE&location=14.10,50.14&maxSuggestions=8&f=json";
+          const res = await fetch(suggestUrl);
           const data = await res.json();
 
           list.innerHTML = "";
-          if (!data || data.length === 0) {
-            list.style.display = "none";
+          if (!data.suggestions || data.suggestions.length === 0) {
+            list.innerHTML = "<div class='suggestion-item' style='color:#64748b;'>Adresa nenalezena, zkuste napsat i město</div>";
             return;
           }
 
-          data.forEach(function(place) {
-            const a = place.address || {};
-            const streetPart = [a.road || a.pedestrian || a.suburb || a.village, a.house_number].filter(Boolean).join(" ");
-            const cityName = a.city || a.town || a.village || a.municipality || "";
-            const cityPart = [a.postcode, cityName].filter(Boolean).join(" ");
-            const fullAddress = [streetPart, cityPart].filter(Boolean).join(", ") || place.display_name;
+          data.suggestions.forEach(function(sug) {
+            const cleanText = sug.text.replace(/,\s*CZE$/i, "");
+            const parts = cleanText.split(",");
+            const mainTitle = parts[0] ? parts[0].trim() : cleanText;
+            const subTitle = parts.slice(1).join(",").trim();
 
             const item = document.createElement("div");
             item.className = "suggestion-item";
 
             const strongEl = document.createElement("strong");
-            strongEl.textContent = streetPart || cityName || fullAddress;
+            strongEl.textContent = mainTitle;
             const spanEl = document.createElement("span");
             spanEl.className = "suggestion-sub";
-            spanEl.textContent = cityPart;
+            spanEl.textContent = subTitle;
 
             item.appendChild(strongEl);
             item.appendChild(spanEl);
 
-            item.addEventListener("click", function() {
-              input.value = fullAddress;
+            item.addEventListener("click", async function() {
+              input.value = cleanText;
               list.style.display = "none";
 
-              const isPrague = cityName.toLowerCase().includes("praha") || fullAddress.toLowerCase().includes("praha");
-              locations[type] = {
-                address: fullAddress,
-                lon: parseFloat(place.lon),
-                lat: parseFloat(place.lat),
-                isPrague: isPrague
-              };
+              try {
+                const geoUrl = ARC_BASE + "/findAddressCandidates?SingleLine=" + encodeURIComponent(sug.text) + "&magicKey=" + encodeURIComponent(sug.magicKey) + "&countryCode=CZE&maxLocations=1&f=json";
+                const geoRes = await fetch(geoUrl);
+                const geoData = await geoRes.json();
 
-              calculateRoute();
+                if (geoData.candidates && geoData.candidates.length > 0) {
+                  const cand = geoData.candidates[0];
+                  const isPrague = cleanText.toLowerCase().includes("praha") || cleanText.toLowerCase().includes("prague");
+
+                  locations[type] = {
+                    address: cleanText,
+                    lon: cand.location.x,
+                    lat: cand.location.y,
+                    isPrague: isPrague
+                  };
+                  calculateRoute();
+                }
+              } catch (err) {
+                console.error(err);
+              }
             });
 
             list.appendChild(item);
           });
 
-          list.style.display = list.children.length > 0 ? "block" : "none";
+          list.style.display = "block";
         } catch (e) {
-          console.error(e);
+          list.innerHTML = "<div class='suggestion-item' style='color:#ef4444;'>Chyba připojení k mapám</div>";
         }
-      }, 350);
-a.city
-a.city
+      }, 300);
+    });
+
+    document.addEventListener("click", function(e) {
+      if (e.target !== input && !list.contains(e.target)) {
+        list.style.display = "none";
+      }
+    });
+  }
+
+  setupAutocomplete("pickup", "pickup-suggestions", "pickup");
+  setupAutocomplete("dropoff", "dropoff-suggestions", "dropoff");
+
+  const whenSelect = document.getElementById("when");
+  const tomorrowGroup = document.getElementById("tomorrow-time-group");
+  const customGroup = document.getElementById("custom-datetime-group");
+
+  whenSelect.addEventListener("change", function() {
+    tomorrowGroup.classList.add("hidden");
+    customGroup.classList.add("hidden");
+
+    if (whenSelect.value === "tomorrow") {
+      tomorrowGroup.classList.remove("hidden");
+    } else if (whenSelect.value === "custom") {
+      customGroup.classList.remove("hidden");
+    }
+    calculateRoute();
+  });
+
+  async function calculateRoute() {
+    const priceBox = document.getElementById("price-box");
+    const summaryEl = document.getElementById("route-summary");
+    const amountEl = document.getElementById("price-amount");
+
+    if (!locations.pickup || !locations.dropoff) {
+      calculatedDistanceKm = null;
+      calculatedPriceCzk = null;
+      priceBox.classList.remove("active");
+      summaryEl.textContent = "Vyberte obě adresy z našeptávače pro automatický výpočet kilometrů a ceny.";
+      amountEl.textContent = "—";
+      return;
+    }
+
+    summaryEl.textContent = "Počítám délku trasy...";
+
+    try {
+      const osrmUrl = P + HOST_OSRM + "/route/v1/driving/" + locations.pickup.lon + "," + locations.pickup.lat + ";" + locations.dropoff.lon + "," + locations.dropoff.lat + "?overview=false";
+      const res = await fetch(osrmUrl);
+      const data = await res.json();
+
+      if (data.routes && data.routes.length > 0) {
+        const meters = data.routes[0].distance;
+        const km = Math.max(1, Math.round((meters / 1000) * 10) / 10);
+        calculatedDistanceKm = km;
+
+        const bothInPrague = locations.pickup.isPrague && locations.dropoff.isPrague;
+        const isExpress = whenSelect.value === "express";
+        let basePrice = 0;
+        let routeTypeText = "";
+
+        if (bothInPrague) {
+          basePrice = 250;
+          routeTypeText = "Trasa po Praze (" + km + " km) – paušál 250 Kč";
+        } else {
+          basePrice = Math.max(350, Math.round(km * 22));
+          routeTypeText = "Trasa mimo Prahu (" + km + " km × 22 Kč, min. 350 Kč)";
+        }
+
+        const expressFee = isExpress ? 100 : 0;
+        const total = basePrice + expressFee;
+        calculatedPriceCzk = total;
+
+        priceBox.classList.add("active");
+        summaryEl.textContent = routeTypeText + (isExpress ? " + 100 Kč expres" : "");
+        amountEl.textContent = total + " Kč";
+      } else {
         throw new Error("Trasa nenalezena");
       }
     } catch (e) {
@@ -265,7 +352,7 @@ a.city
       "• Popis balíku: " + (note || "neuvedeno");
 
     if (method === "whatsapp") {
-      window.open(P + H3 + "/420724293086?text=" + encodeURIComponent(message), "_blank");
+      window.open(P + HOST_WA + "/420724293086?text=" + encodeURIComponent(message), "_blank");
     } else {
       window.location.href = "mailto:" + EM + "?subject=" + encodeURIComponent("Objednávka přepravy Šup TO - " + name) + "&body=" + encodeURIComponent(message);
     }
