@@ -167,8 +167,7 @@
 
       timeout = setTimeout(async function() {
         try {
-          const url = P + H1 + "/api/?q=" + encodeURIComponent(query) + "&limit=6&bbox=12.09,48.55,18.87,51.06";
-          const res = await fetch(url);
+          const url = P + H1 + "/api/?q=" + encodeURIComponent(query) + "const url = P + H1 + "/api/?q=" + encodeURIComponent(query) + "&limit=15&lat=50.14&lon=14.10&bbox=12.09,48.55,18.87,51.06";
           const data = await res.json();
 
           list.innerHTML = "";
