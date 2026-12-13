@@ -293,7 +293,7 @@
 
   function calculate() {
     var total = 0;
-    var selectedServices = [];
+    var selectedServices = new Array();
     var checkboxes = document.querySelectorAll(".service-cb");
 
     for (var i = 0; i < checkboxes.length; i++) {
@@ -301,7 +301,7 @@
       var card = cb.closest(".service-item");
       if (cb.checked) {
         card.classList.add("active");
-        total += parseInt(cb.getAttribute("data-price"), 10);
+        total = total + parseInt(cb.getAttribute("data-price"), 10);
         selectedServices.push(cb.getAttribute("data-name"));
       } else {
         card.classList.remove("active");
@@ -310,4 +310,70 @@
 
     var carSelect = document.getElementById("carSize");
     var carExtra = parseInt(carSelect.value, 10);
-  
+    if (selectedServices.length > 0 && carExtra > 0) {
+      total = total + carExtra;
+    }
+
+    var locSelect = document.getElementById("locationType");
+    var locExtra = parseInt(locSelect.value, 10);
+    if (selectedServices.length > 0 && locExtra > 0) {
+      total = total + locExtra;
+    }
+
+    document.getElementById("totalPrice").textContent = total + " Kč";
+
+    var summaryEl = document.getElementById("summaryText");
+    if (selectedServices.length === 0) {
+      summaryEl.textContent = "Vyberte alespoň jednu službu výše";
+    } else {
+      summaryEl.textContent = selectedServices.join(" + ");
+    }
+
+    return {
+      total: total,
+      selectedServices: selectedServices,
+      carLabel: carSelect.options[carSelect.selectedIndex].getAttribute("data-label"),
+      locLabel: locSelect.options[locSelect.selectedIndex].getAttribute("data-label"),
+      address: document.getElementById("address").value.trim(),
+      timing: document.getElementById("timing").value,
+      note: document.getElementById("note").value.trim()
+    };
+  }
+
+  function buildMessage() {
+    var data = calculate();
+    if (data.selectedServices.length === 0) {
+      alert("Prosím vyberte alespoň jednu službu.");
+      return null;
+    }
+
+    return "Dobrý den, mám zájem o objednávku:\n\n" +
+      "• Služby: " + data.selectedServices.join(", ") + "\n" +
+      "• Vozidlo: " + data.carLabel + "\n" +
+      "• Místo: " + data.locLabel + "\n" +
+      "• Adresa: " + (data.address || "Neuvedeno") + "\n" +
+      "• Termín: " + data.timing + "\n" +
+      "• Auto / Poznámka: " + (data.note || "Bez poznámky") + "\n\n" +
+      "Předběžná cena z kalkulačky: " + data.total + " Kč";
+  }
+
+  function orderWhatsApp() {
+    var text = buildMessage();
+    if (!text) return;
+    var url = "https://wa.me" + PHONE_WHATSAPP + "?text=" + encodeURIComponent(text);
+    window.open(url, "_blank");
+  }
+
+  function orderEmail() {
+    var text = buildMessage();
+    if (!text) return;
+    var subject = "Objednávka čištění / péče o auto";
+    window.location.href = "mailto:" + EMAIL_TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+  }
+</script>
+
+</body>
+</html>
+
+WhatsApp
+wa.me
