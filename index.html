@@ -15,461 +15,68 @@
       --bg: #f8fafc;
       --border: #e2e8f0;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    .navbar {
-      background-color: var(--dark);
-      color: #fff;
-      padding: 14px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #334155;
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: -0.5px;
-    }
-
-    .brand span {
-      color: #4ade80;
-    }
-
-    .nav-cta {
-      background-color: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 8px;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #ffffff;
-      padding: 44px 20px 56px;
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-block;
-      background-color: rgba(74, 222, 128, 0.15);
-      color: #4ade80;
-      border: 1px solid rgba(74, 222, 128, 0.3);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1.2;
-      max-width: 620px;
-      margin: 0 auto 14px;
-    }
-
-    .hero p {
-      color: #cbd5e1;
-      font-size: 15px;
-      max-width: 540px;
-      margin: 0 auto 24px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-hero-primary {
-      background-color: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 14px 24px;
-      border-radius: 12px;
-      font-size: 15px;
-    }
-
-    .btn-hero-secondary {
-      background-color: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-      padding: 14px 20px;
-      border-radius: 12px;
-      font-size: 15px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .wrapper {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-top: -28px;
-      margin-bottom: 36px;
-    }
-
-    .feature-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-    }
-
-    .feature-icon {
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-
-    .feature-card h3 {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .feature-card p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .block-header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .block-header h2 {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--dark);
-    }
-
-    .block-header p {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .steps {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      margin-bottom: 36px;
-    }
-
-    .step-row {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      margin-bottom: 16px;
-    }
-
-    .step-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .step-num {
-      background-color: var(--primary-light);
-      color: var(--primary-dark);
-      font-weight: 800;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 14px;
-      border: 1px solid #bbf7d0;
-    }
-
-    .step-text h4 {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .step-text p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .calc-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-      margin-bottom: 36px;
-    }
-
-    .category-badge {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--primary-dark);
-      background: var(--primary-light);
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin: 14px 0 10px;
-    }
-
-    .field-label {
-      font-size: 14px;
-      font-weight: 700;
-      margin: 18px 0 8px;
-      display: block;
-      color: var(--dark);
-    }
-
-    .req {
-      color: #ef4444;
-    }
-
-    .service-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .service-item:hover {
-      border-color: #94a3b8;
-    }
-
-    .service-item.active {
-      border-color: var(--primary);
-      background-color: var(--primary-light);
-    }
-
-    .service-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding-right: 10px;
-    }
-
-    .service-left input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
-      margin-top: 2px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-
-    .service-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--dark);
-    }
-
-    .service-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .service-price {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      white-space: nowrap;
-    }
-
-    input[type="text"], select, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 14px;
-      color: var(--dark);
-      background: #fff;
-      outline: none;
-    }
-
-    input[type="text"]:focus, select:focus, textarea:focus {
-      border-color: var(--primary);
-    }
-
-    textarea {
-      min-height: 76px;
-      resize: vertical;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 520px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .summary-box {
-      background-color: var(--primary-light);
-      border: 1.5px solid #86efac;
-      border-radius: 16px;
-      padding: 18px;
-      text-align: center;
-      margin-top: 22px;
-    }
-
-    .summary-tag {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      color: var(--primary-dark);
-      text-transform: uppercase;
-    }
-
-    .summary-list {
-      font-size: 13px;
-      color: #334155;
-      margin-top: 6px;
-    }
-
-    .summary-amount {
-      font-size: 36px;
-      font-weight: 900;
-      color: var(--primary-dark);
-      margin: 4px 0;
-    }
-
-    .summary-hint {
-      font-size: 11px;
-      color: #475569;
-    }
-
-    .btn-order-wa {
-      display: block;
-      width: 100%;
-      background-color: var(--primary);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      padding: 16px;
-      border: none;
-      border-radius: 14px;
-      margin-top: 16px;
-      cursor: pointer;
-    }
-
-    .btn-order-wa:hover {
-      background-color: var(--primary-dark);
-    }
-
-    .alt-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .btn-alt {
-      background-color: #e2e8f0;
-      color: var(--dark);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 13px 10px;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      text-decoration: none;
-      text-align: center;
-    }
-
-    .btn-alt:hover {
-      background-color: #cbd5e1;
-    }
-
-    .faq-section {
-      margin-bottom: 40px;
-    }
-
-    details {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-    }
-
-    summary {
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      color: var(--dark);
-    }
-
-    details p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 8px;
-    }
-
-    footer {
-      background-color: var(--dark);
-      color: #94a3b8;
-      padding: 28px 20px;
-      text-align: center;
-      font-size: 12px;
-    }
-
-    footer strong {
-      color: #f8fafc;
-    }
-
-    footer p {
-      margin-bottom: 6px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.5; }
+    .navbar { background-color: var(--dark); color: #fff; padding: 14px 20px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+    .brand { font-weight: 800; font-size: 18px; }
+    .brand span { color: #4ade80; }
+    .nav-cta { background-color: var(--primary); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 8px; }
+    .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; padding: 44px 20px 56px; text-align: center; }
+    .badge { display: inline-block; background-color: rgba(74, 222, 128, 0.15); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.3); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 16px; }
+    .hero h1 { font-size: 28px; font-weight: 800; line-height: 1.2; max-width: 620px; margin: 0 auto 14px; }
+    .hero p { color: #cbd5e1; font-size: 15px; max-width: 540px; margin: 0 auto 24px; }
+    .hero-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn-hero-primary { background-color: var(--primary); color: #fff; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 12px; font-size: 15px; }
+    .btn-hero-secondary { background-color: rgba(255, 255, 255, 0.1); color: #fff; text-decoration: none; font-weight: 600; padding: 14px 20px; border-radius: 12px; font-size: 15px; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .wrapper { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: -28px; margin-bottom: 36px; }
+    .feature-card { background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04); }
+    .feature-icon { font-size: 22px; margin-bottom: 8px; }
+    .feature-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .feature-card p { font-size: 13px; color: var(--text-muted); }
+    .block-header { text-align: center; margin-bottom: 20px; }
+    .block-header h2 { font-size: 22px; font-weight: 800; color: var(--dark); }
+    .block-header p { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+    .steps { background: #ffffff; border: 1px solid var(--border); border-radius: 20px; padding: 22px; margin-bottom: 36px; }
+    .step-row { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+    .step-row:last-child { margin-bottom: 0; }
+    .step-num { background-color: var(--primary-light); color: var(--primary-dark); font-weight: 800; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; border: 1px solid #bbf7d0; }
+    .step-text h4 { font-size: 15px; font-weight: 700; }
+    .step-text p { font-size: 13px; color: var(--text-muted); }
+    .calc-card { background: #ffffff; border: 1px solid var(--border); border-radius: 22px; padding: 24px 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); margin-bottom: 36px; }
+    .category-badge { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--primary-dark); background: var(--primary-light); display: inline-block; padding: 4px 10px; border-radius: 6px; margin: 14px 0 10px; }
+    .field-label { font-size: 14px; font-weight: 700; margin: 18px 0 8px; display: block; color: var(--dark); }
+    .req { color: #ef4444; }
+    .service-item { display: flex; align-items: center; justify-content: space-between; border: 1.5px solid var(--border); border-radius: 14px; padding: 13px 14px; margin-bottom: 10px; cursor: pointer; }
+    .service-item.active { border-color: var(--primary); background-color: var(--primary-light); }
+    .service-left { display: flex; align-items: flex-start; gap: 12px; padding-right: 10px; }
+    .service-left input[type="checkbox"] { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--primary); cursor: pointer; }
+    .service-title { font-size: 14px; font-weight: 700; color: var(--dark); }
+    .service-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .service-price { font-size: 14px; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
+    input[type="text"], select, textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 14px; color: var(--dark); background: #fff; outline: none; }
+    textarea { min-height: 76px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+    .summary-box { background-color: var(--primary-light); border: 1.5px solid #86efac; border-radius: 16px; padding: 18px; text-align: center; margin-top: 22px; }
+    .summary-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.8px; color: var(--primary-dark); text-transform: uppercase; }
+    .summary-list { font-size: 13px; color: #334155; margin-top: 6px; }
+    .summary-amount { font-size: 36px; font-weight: 900; color: var(--primary-dark); margin: 4px 0; }
+    .summary-hint { font-size: 11px; color: #475569; }
+    .btn-order-wa { display: block; width: 100%; background-color: var(--primary); color: #fff; font-size: 16px; font-weight: 800; padding: 16px; border: none; border-radius: 14px; margin-top: 16px; cursor: pointer; }
+    .alt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .btn-alt { background-color: #e2e8f0; color: var(--dark); font-size: 13px; font-weight: 700; padding: 13px 10px; border: none; border-radius: 12px; cursor: pointer; text-decoration: none; text-align: center; }
+    .faq-section { margin-bottom: 40px; }
+    details { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+    summary { font-weight: 700; font-size: 14px; cursor: pointer; color: var(--dark); }
+    details p { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+    footer { background-color: var(--dark); color: #94a3b8; padding: 28px 20px; text-align: center; font-size: 12px; }
+    footer strong { color: #f8fafc; }
+    footer p { margin-bottom: 6px; }
   </style>
 </head>
-<body>
-
-<nav class="navbar">
+<body><nav class="navbar">
   <div class="brand">AutoPéče <span>Kladno</span></div>
   <a href="#kalkulacka" class="nav-cta">Spočítat cenu</a>
 </nav>
@@ -485,3 +92,222 @@
 </header>
 
 <main class="wrapper">
+  <section class="features">
+    <div class="feature-card">
+      <div class="feature-icon">💰</div>
+      <h3>Cena jasná předem</h3>
+      <p>V kalkulačce si naklikáte přesné služby a hned vidíte konečnou částku.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🚗</div>
+      <h3>Přijedeme za vámi</h3>
+      <p>Nemusíte nikam jezdit. Auto vyčistíme u vašeho domu nebo ho vyzvedneme.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Víkendy i odpoledne</h3>
+      <p>Přizpůsobíme se vašemu času. Pracujeme i o víkendech bez příplatků.</p>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="block-header">
+      <h2>Jak objednávka funguje?</h2>
+      <p>Vše vyřídíte online za 1 minutu</p>
+    </div>
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div class="step-text">
+        <h4>Vyberete služby v kalkulačce</h4>
+        <p>Zaškrtnete čištění, tepování nebo údržbu a odešlete poptávku přes WhatsApp či e-mail.</p>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div class="step-text">
+        <h4>Potvrdíme si přesný čas a místo</h4>
+        <p>Do pár minut se vám ozveme zpět a doladíme termín u vás doma, nebo předání auta.</p>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        <h4>Platíte až po kontrole hotové práce</h4>
+        <p>Hotově nebo okamžitě přes QR kód při předání čistého vozu.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc-card" id="kalkulacka">
+    <div class="block-header">
+      <h2>Online kalkulačka & objednávka</h2>
+      <p>Naklikáte služby a hned vidíte konečnou cenu</p>
+    </div>
+
+    <div class="category-badge">1. Čištění interiéru a péče</div>
+
+    <label class="service-item">
+      <div class="service-left">
+        <input type="checkbox" class="service-cb" data-name="Luxování & mytí oken a plastů" data-price="690" onchange="calculate()" />
+        <div>
+          <div class="service-title">Luxování, čištění oken & plastů</div>
+          <div class="service-sub">Důkladné vysátí celého interiéru a kufru, otření prachu, oživení plastů, okna beze šmouh</div>
+        </div>
+      </div>
+      <div class="service-price">690 Kč</div>
+    </label>
+
+    <label class="service-item">
+      <div class="service-left">
+        <input type="checkbox" class="service-cb" data-name="Kompletní mokré tepování interiéru" data-price="1690" onchange="calculate()" />
+        <div>
+          <div class="service-title">Kompletní mokré tepování interiéru</div>
+          <div class="service-sub">Hloubkové vyčištění sedaček, koberečků, kufru a čalounění dveří extraktorem</div>
+        </div>
+      </div>
+      <div class="service-price">1 690 Kč</div>
+    </label>
+
+    <label class="service-item">
+      <div class="service-left">
+        <input type="checkbox" class="service-cb" data-name="Ruční mytí exteriéru & vosk" data-price="590" onchange="calculate()" />
+        <div>
+          <div class="service-title">Ruční mytí karoserie + tekutý vosk</div>
+          <div class="service-sub">Šetrné ruční mytí, vyčištění disků kol, ošetření pneumatik a ochranný vosk</div>
+        </div>
+      </div>
+      <div class="service-price">590 Kč</div>
+    </label>
+
+    <div class="category-badge">2. Lehká údržba a příprava vozu</div>
+
+    <label class="service-item">
+      <div class="service-left">
+        <input type="checkbox" class="service-cb" data-name="Renovace světlometů (pár)" data-price="750" onchange="calculate()" />
+        <div>
+          <div class="service-title">Renovace zažloutlých světlometů (pár)</div>
+          <div class="service-sub">Strojní rozleštění matných světel + ochranná UV vrstva (ideální před STK)</div>
+        </div>
+      </div>
+      <div class="service-price">750 Kč</div>
+    </label>
+
+    <label class="service-item">
+      <div class="service-left">
+        <input type="checkbox" class="service-cb" data-name="Lehká údržba (žárovky, stěrače, kapaliny)" data-price="290" onchange="calculate()" />
+        <div>
+          <div class="service-title">Lehká údržba na místě</div>
+          <div class="service-sub">Výměna žárovek, stěračů, autobaterie, dolití kapalin a kontrola tlaku pneu</div>
+        </div>
+      </div>
+      <div class="service-price">290 Kč</div>
+    </label>
+
+    <label class="service-item">
+      <div class="service-left">
+        <input type="checkbox" class="service-cb" data-name="Příprava a vyřízení STK" data-price="1190" onchange="calculate()" />
+        <div>
+          <div class="service-title">Příprava a vyřízení STK</div>
+          <div class="service-sub">Kontrola povinné výbavy a osvětlení + odvoz vašeho vozu na STK a zpět</div>
+        </div>
+      </div>
+      <div class="service-price">1 190 Kč</div>
+    </label>
+
+    <div class="grid-2">
+      <div>
+        <label class="field-label">Velikost vozu</label>
+        <select id="carSize" onchange="calculate()">
+          <option value="0" data-label="Osobní auto (Sedan / Kombi)">Osobní auto (Sedan / Kombi)</option>
+          <option value="200" data-label="SUV / MPV / Dodávka (+200 Kč)">SUV / MPV / Dodávka (+200 Kč)</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Preferovaný termín</label>
+        <select id="timing" onchange="calculate()">
+          <option value="Co nejdříve">Co nejdříve</option>
+          <option value="Víkend (sobota / neděle)">Víkend (sobota / neděle)</option>
+          <option value="Všední den odpoledne">Všední den odpoledne</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="field-label">Místo realizace / předání <span class="req">*</span></label>
+    <select id="locationType" onchange="calculate()">
+      <option value="0" data-label="Přivezu auto k vám (Unhošť / Kladno) – zdarma">Přivezu auto k vám (Unhošť / Kladno) – zdarma</option>
+      <option value="0" data-label="Přijeďte ke mně (mám zásuvku 230 V a vodu) – zdarma">Přijeďte ke mně (mám zásuvku 230 V a vodu) – zdarma</option>
+      <option value="150" data-label="Vyzvednutí a přistavení auta zpět (+150 Kč)">Vyzvednutí a přistavení auta zpět (+150 Kč)</option>
+    </select>
+
+    <label class="field-label">Vaše město / ulice <span class="req">*</span></label>
+    <input type="text" id="address" placeholder="Např. Kladno, Unhošť, Hostivice..." />
+
+    <label class="field-label">Model auta a poznámka</label>
+    <textarea id="note" placeholder="Např. Škoda Octavia, znečištěné sedačky, prasklá žárovka..."></textarea>
+
+    <div class="summary-box">
+      <div class="summary-tag">Předběžná cena zakázky</div>
+      <div class="summary-list" id="summaryText">Vyberte alespoň jednu službu výše</div>
+      <div class="summary-amount" id="totalPrice">0 Kč</div>
+      <div class="summary-hint">
+        Platba hotově nebo QR kódem až po dokončení práce • Případný drobný materiál (žárovky, stěrače) dle účtenky
+      </div>
+    </div>
+
+    <button class="btn-order-wa" onclick="orderWhatsApp()">Odeslat objednávku přes WhatsApp</button>
+
+    <div class="alt-actions">
+      <button class="btn-alt" onclick="orderEmail()">Poslat e-mailem</button>
+      <a class="btn-alt" href="tel:+420724293086">Zavolat 724 293 086</a>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="block-header">
+      <h2>Časté dotazy</h2>
+    </div>
+    <details>
+      <summary>Jak dlouho trvá tepování interiéru a kdy je auto suché?</summary>
+      <p>Kompletní tepování zabere přibližně 2 až 3 hodiny podle míry znečištění. Používáme profesionální extraktor, takže sedačky zůstávají jen mírně vlhké a při běžné teplotě doschnou během několika hodin.</p>
+    </details>
+    <details>
+      <summary>Co když bydlím v paneláku a nemám k dispozici elektřinu ani vodu?</summary>
+      <p>Žádný problém. Auto si po domluvě vyzvedneme u vašeho domu, kompletně ho vyčistíme u nás a přistavíme zpět, nebo na místě provedeme suché luxování, mytí oken, renovaci světel či lehkou údržbu.</p>
+    </details>
+    <details>
+      <summary>Pracujete i o víkendu?</summary>
+      <p>Ano, víkendy a odpolední hodiny jsou náš hlavní čas – nemusíte si brát dovolenou v práci ani čekat týdny na volný termín.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p><strong>AutoPéče Kladno</strong> • Čištění interiéru a péče o vozidla</p>
+  <p>Provozovatel: Vaše Jméno a Příjmení • IČO: Doplníte po registraci</p>
+  <p>Sídlo: Vaše adresa, Unhošť / Kladno • Neplátce DPH • Zapsáno v živnostenském rejstříku</p>
+</footer>
+
+<script>
+  var PHONE_WHATSAPP = "420724293086";
+  var EMAIL_TO = "vas.email@seznam.cz";
+
+  function calculate() {
+    var total = 0;
+    var selectedServices = [];
+    var checkboxes = document.querySelectorAll(".service-cb");
+
+    for (var i = 0; i < checkboxes.length; i++) {
+      var cb = checkboxes[i];
+      var card = cb.closest(".service-item");
+      if (cb.checked) {
+        card.classList.add("active");
+        total += parseInt(cb.getAttribute("data-price"), 10);
+        selectedServices.push(cb.getAttribute("data-name"));
+      } else {
+        card.classList.remove("active");
+      }
+    }
+
+    var carSelect = document.getElementById("carSize");
+    var carExtra = parseInt(carSelect.value, 10);
+  
