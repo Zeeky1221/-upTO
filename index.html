@@ -3,360 +3,354 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Šup TO | Expresní přeprava balíků po Praze i celé ČR</title>
+  <title>Čištění a lehký servis aut – Kladno a okolí</title>
   <style>
-    :root {
-      --primary: #1b3b6f;
-      --primary-dark: #12284c;
-      --accent: #22c55e;
-      --accent-hover: #16a34a;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    body { background-color: var(--bg); color: var(--text); padding: 16px; display: flex; justify-content: center; }
-    .container { width: 100%; max-width: 520px; background: var(--card); border-radius: 20px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); overflow: hidden; }
-    .header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; padding: 24px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; letter-spacing: 0.5px; }
-    .badge::before { content: ""; width: 7px; height: 7px; background: #4ade80; border-radius: 50%; }
-    .header h1 { font-size: 32px; font-weight: 800; margin-bottom: 4px; }
-    .header p { font-size: 14px; color: #cbd5e1; line-height: 1.4; }
-    .van-icon { width: 84px; height: 64px; flex-shrink: 0; }
-    .info-box { background: #eff6ff; border-left: 4px solid #3b82f6; margin: 20px 20px 0; padding: 12px 14px; border-radius: 10px; font-size: 13.5px; line-height: 1.5; color: #1e3a8a; }
-    .form-body { padding: 20px; }
-    .form-group { margin-bottom: 16px; position: relative; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 440px) { .form-row { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; color: #334155; }
-    label span { color: #ef4444; }
-    input, select, textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 15px; color: var(--text); background: #fff; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
-    textarea { resize: vertical; min-height: 76px; }
-    .suggestions { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1.5px solid #3b82f6; border-top: none; border-radius: 0 0 12px 12px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12); z-index: 100; max-height: 220px; overflow-y: auto; display: none; }
-    .suggestion-item { padding: 10px 14px; font-size: 14px; cursor: pointer; border-bottom: 1px solid #f1f5f9; line-height: 1.35; }
-    .suggestion-item:last-child { border-bottom: none; }
-    .suggestion-item:hover { background: #eff6ff; color: var(--primary); }
-    .suggestion-sub { display: block; font-size: 12px; color: var(--muted); }
-    .hidden { display: none; }
-    .price-box { background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 14px; padding: 16px; text-align: center; margin: 20px 0; }
-    .price-box.active { background: #f0fdf4; border: 1.5px solid #22c55e; }
-    .price-title { font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
-    .price-info { font-size: 13px; color: #475569; margin-bottom: 8px; line-height: 1.4; }
-    .price-amount { font-size: 28px; font-weight: 800; color: var(--primary); margin: 6px 0; }
-    .price-box.active .price-amount { color: #15803d; }
-    .price-rules { font-size: 12px; color: var(--muted); line-height: 1.45; margin-top: 8px; }
-    .btn-whatsapp { width: 100%; background: var(--accent); color: #fff; border: none; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
-    .btn-whatsapp:hover { background: var(--accent-hover); }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn-secondary { background: #e2e8f0; color: #1e293b; border: none; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; display: inline-block; }
-    .footer { text-align: center; padding: 14px 20px 20px; font-size: 12.5px; color: var(--muted); border-top: 1px solid #f1f5f9; }
-    .footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    body {
+      background-color: #f3f4f6;
+      color: #111827;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      margin-top: 16px;
+      color: #1f2937;
+    }
+
+    .required {
+      color: #ef4444;
+    }
+
+    /* Výběr služeb (checkboxy jako karty) */
+    .service-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .service-item.active {
+      border-color: #16a34a;
+      background-color: #f0fdf4;
+    }
+
+    .service-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding-right: 8px;
+    }
+
+    .service-info input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #16a34a;
+      cursor: pointer;
+    }
+
+    .service-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .service-desc {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .service-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: #16a34a;
+      white-space: nowrap;
+    }
+
+    /* Inputy a selecty */
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 14px;
+      color: #111827;
+      background: #fff;
+      outline: none;
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: #16a34a;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    /* Zelený box s výpočtem ceny */
+    .price-box {
+      background-color: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .price-box-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #166534;
+      text-transform: uppercase;
+    }
+
+    .price-box-summary {
+      font-size: 12px;
+      color: #374151;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .price-box-total {
+      font-size: 34px;
+      font-weight: 800;
+      color: #15803d;
+      margin: 6px 0;
+    }
+
+    .price-box-note {
+      font-size: 11px;
+      color: #4b5563;
+      line-height: 1.4;
+    }
+
+    /* Tlačítka */
+    .btn-whatsapp {
+      display: block;
+      width: 100%;
+      background-color: #16a34a;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      margin-top: 16px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #15803d;
+    }
+
+    .secondary-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      background-color: #e5e7eb;
+      color: #111827;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      padding: 12px 8px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-secondary:hover {
+      background-color: #d1d5db;
+    }
+
+    /* Patička s údaji pro ČOI */
+    .footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      font-size: 11px;
+      color: #6b7280;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
+
 <div class="container">
   <div class="header">
-    <div>
-      <div class="badge">PŘIPRAVEN K VÝJEZDU</div>
-      <h1>Šup TO</h1>
-      <p>Rychlá přeprava balíků<br>po Praze i celé ČR.</p>
-    </div>
-    <svg class="van-icon" viewBox="0 0 100 70" fill="none">
-      <rect x="6" y="14" width="56" height="38" rx="6" fill="#3B82F6"/>
-      <path d="M62 24H80L92 38V52H62V24Z" fill="#60A5FA"/>
-      <path d="M66 28H78L86 38H66V28Z" fill="#DBEAFE"/>
-      <rect x="18" y="22" width="18" height="16" rx="2" fill="#FACC15"/>
-      <path d="M27 22V38M18 30H36" stroke="#B45309" stroke-width="2"/>
-      <circle cx="24" cy="54" r="9" fill="#0F172A" stroke="#fff" stroke-width="3"/>
-      <circle cx="76" cy="54" r="9" fill="#0F172A" stroke="#fff" stroke-width="3"/>
-    </svg>
+    <h1>Čištění & lehký servis aut</h1>
+    <p>Kladno, Unhošť a okolí • Přijedeme k vám nebo vyzvedneme auto</p>
   </div>
-  <div class="info-box">
-    <strong>Co vozím:</strong> Balíky, krabice, dokumenty či zásilky/Poštu. Max. do velikosti kufru osobního auta (cca do 15 kg / 3 krabice).
-  </div>
-  <div class="form-body">
-    <div class="form-row">
-      <div class="form-group">
-        <label for="name">Vaše jméno <span>*</span></label>
-        <input type="text" id="name" placeholder="Např. Jan Novák" required />
-      </div>
-      <div class="form-group">
-        <label for="phone">Telefonní číslo <span>*</span></label>
-        <input type="tel" id="phone" placeholder="Např. 777 123 456" required />
+
+  <!-- Výběr služeb -->
+  <div class="section-title">Vyberte služby <span class="required">*</span></div>
+
+  <label class="service-item" id="card-basic">
+    <div class="service-info">
+      <input type="checkbox" class="service-cb" data-name="Základní úklid interiéru" data-price="690" onchange="calculate()" />
+      <div>
+        <div class="service-name">Základní úklid interiéru</div>
+        <div class="service-desc">Vysátí, plasty, okna zevnitř</div>
       </div>
     </div>
-    <div class="form-group">
-      <label for="pickup">Odkud balík vyzvednout? <span>*</span></label>
-      <input type="text" id="pickup" placeholder="Začněte psát ulici, č.p., město..." autocomplete="off" required />
-      <div id="pickup-suggestions" class="suggestions"></div>
-    </div>
-    <div class="form-group">
-      <label for="dropoff">Kam balík doručit? <span>*</span></label>
-      <input type="text" id="dropoff" placeholder="Začněte psát ulici, č.p., město..." autocomplete="off" required />
-      <div id="dropoff-suggestions" class="suggestions"></div>
-    </div>
-    <div class="form-group">
-      <label for="when">Kdy potřebujete vyzvednout?</label>
-      <select id="when">
-        <option value="express">Ihned (expresně)</option>
-        <option value="tomorrow">Zítra</option>
-        <option value="custom">Jiný termín</option>
-      </select>
-    </div>
-    <div class="form-group hidden" id="tomorrow-time-group">
-      <label for="tomorrow-time">Přibližný čas vyzvednutí zítra <span>*</span></label>
-      <input type="time" id="tomorrow-time" value="09:00" />
-    </div>
-    <div class="form-group hidden" id="custom-datetime-group">
-      <label for="custom-datetime">Vyberte datum a čas vyzvednutí <span>*</span></label>
-      <input type="datetime-local" id="custom-datetime" />
-    </div>
-    <div class="form-group">
-      <label for="note">Popis balíku (počet, rozměry, poznámka)</label>
-      <textarea id="note" placeholder="Např. 2 menší krabice, křehké, ..."></textarea>
-    </div>
-    <div class="price-box" id="price-box">
-      <div class="price-title">Vypočítaná trasa a cena</div>
-      <div class="price-info" id="route-summary">Vyberte obě adresy z našeptávače pro automatický výpočet kilometrů a ceny.</div>
-      <div class="price-amount" id="price-amount">—</div>
-      <div class="price-rules">
-        Pražské trasy paušál <strong>250 Kč</strong> • mimo Prahu <strong>22 Kč/km</strong> (min. 350 Kč) • expres <strong>+ 100 Kč</strong><br>
-        Platba hotově nebo QR kódem při předání
+    <div class="service-price">690 Kč</div>
+  </label>
+
+  <label class="service-item" id="card-tep">
+    <div class="service-info">
+      <input type="checkbox" class="service-cb" data-name="Kompletní tepování interiéru" data-price="1690" onchange="calculate()" />
+      <div>
+        <div class="service-name">Kompletní tepování (mokré)</div>
+        <div class="service-desc">Sedačky, koberečky, kufr, tapecírunk</div>
       </div>
     </div>
-    <button type="button" class="btn-whatsapp" onclick="sendOrder('whatsapp')">Objednat přes WhatsApp</button>
-    <div class="btn-row">
-      <button type="button" class="btn-secondary" onclick="sendOrder('email')">Poslat e-mailem</button>
-      <a href="tel:+420724293086" class="btn-secondary">Zavolat 724 293 086</a>
+    <div class="service-price">1 690 Kč</div>
+  </label>
+
+  <label class="service-item" id="card-lights">
+    <div class="service-info">
+      <input type="checkbox" class="service-cb" data-name="Renovace světlometů" data-price="750" onchange="calculate()" />
+      <div>
+        <div class="service-name">Renovace světlometů (pár)</div>
+        <div class="service-desc">Rozleštění zažloutlých světel + UV ochrana</div>
+      </div>
+    </div>
+    <div class="service-price">750 Kč</div>
+  </label>
+
+  <label class="service-item" id="card-servis">
+    <div class="service-info">
+      <input type="checkbox" class="service-cb" data-name="Lehký servis" data-price="290" onchange="calculate()" />
+      <div>
+        <div class="service-name">Lehký servis na místě</div>
+        <div class="service-desc">Výměna stěračů, žárovek, baterie, kapalin</div>
+      </div>
+    </div>
+    <div class="service-price">290 Kč</div>
+  </label>
+
+  <label class="service-item" id="card-stk">
+    <div class="service-info">
+      <input type="checkbox" class="service-cb" data-name="Příprava a vyřízení STK" data-price="1190" onchange="calculate()" />
+      <div>
+        <div class="service-name">Příprava a vyřízení STK</div>
+        <div class="service-desc">Kontrola výbavy a světel + odvoz na STK</div>
+      </div>
+    </div>
+    <div class="service-price">1 190 Kč</div>
+  </label>
+
+  <!-- Velikost auta -->
+  <div class="section-title">Typ vozidla</div>
+  <select id="carSize" onchange="calculate()">
+    <option value="0" data-label="Osobní auto (Hatchback / Sedan / Kombi)">Osobní auto (Hatchback / Sedan / Kombi)</option>
+    <option value="250" data-label="SUV / MPV / Dodávka (+250 Kč)">SUV / MPV / Dodávka (+250 Kč)</option>
+  </select>
+
+  <!-- Místo realizace -->
+  <div class="section-title">Kde budeme pracovat? <span class="required">*</span></div>
+  <select id="locationType" onchange="calculate()">
+    <option value="0" data-label="Přivezu auto k vám (Unhošť / Kladno)">Přivezu auto k vám (Unhošť / Kladno) – zdarma</option>
+    <option value="0" data-label="U mě doma (mám zásuvku 230 V a vodu)">Přijeďte ke mně (mám zásuvku 230 V a vodu) – zdarma</option>
+    <option value="150" data-label="Výjezd po Kladensku bez zázemí (+150 Kč)">Výjezd po Kladensku (bez zásuvky/vody) – +150 Kč</option>
+  </select>
+
+  <!-- Adresa -->
+  <div class="section-title">Adresa / Město <span class="required">*</span></div>
+  <input type="text" id="address" placeholder="Např. Kladno, Unhošť, Hostivice..." oninput="calculate()" />
+
+  <!-- Termín -->
+  <div class="section-title">Preferovaný termín</div>
+  <select id="timing" onchange="calculate()">
+    <option value="Co nejdříve (domluvíme přesný čas)">Co nejdříve (domluvíme přesný čas)</option>
+    <option value="Víkend (sobota / neděle)">Víkend (sobota / neděle)</option>
+    <option value="Všední den odpoledne">Všední den odpoledne</option>
+  </select>
+
+  <!-- Poznámka -->
+  <div class="section-title">Model auta a poznámka</div>
+  <textarea id="note" placeholder="Např. Škoda Octavia, silně znečištěná zadní sedadla, prasklá žárovka H7..." oninput="calculate()"></textarea>
+
+  <!-- Výsledná cena -->
+  <div class="price-box">
+    <div class="price-box-label">Předběžná cena zakázky</div>
+    <div class="price-box-summary" id="summaryText">Vyberte alespoň jednu službu výše</div>
+    <div class="price-box-total" id="totalPrice">0 Kč</div>
+    <div class="price-box-note">
+      Platba hotově nebo QR kódem po dokončení práce • Případný materiál (žárovky, stěrače) dle účtenky
     </div>
   </div>
-<div class="footer">
-    Šup TO • Kontakt: <a href="tel:+420724293086">724 293 086</a> • Vojtechstepa@seznam.cz
+
+  <!-- Objednávací tlačítka -->
+  <button class="btn-whatsapp" onclick="orderWhatsApp()">Objednat přes WhatsApp</button>
+
+  <div class="secondary-buttons">
+    <button class="btn-secondary" onclick="orderEmail()">Poslat e-mailem</button>
+    <a class="btn-secondary" href="tel:+420724293086">Zavolat 724 293 086</a>
+  </div>
+
+  <!-- Zákonné údaje (doplňte po založení IČO) -->
+  <div class="footer">
+    Provozovatel: Vaše Jméno a Příjmení • IČO: Doplníte po registraci<br />
+    Sídlo: Vaše adresa, Unhošť / Kladno • Neplátce DPH<br />
+    Podnikatel zapsaný v živnostenském rejstříku
   </div>
 </div>
 
 <script>
-  const P = "https:" + "//";
-  const HOST_ARC = "geocode" + ".arcgis" + ".com";
-  const ARC_BASE = P + HOST_ARC + "/arcgis/rest/services/World/GeocodeServer";
-  const HOST_OSRM = "router" + ".project-osrm" + ".org";
-  const HOST_WA = "wa" + ".me";
-  const EM = "Vojtechstepa" + "@" + "seznam.cz";
-
-  const locations = { pickup: null, dropoff: null };
-  let calculatedDistanceKm = null;
-  let calculatedPriceCzk = null;
-
-  function setupAutocomplete(inputId, listId, type) {
-    const input = document.getElementById(inputId);
-    const list = document.getElementById(listId);
-    let timeout = null;
-
-    input.addEventListener("input", function() {
-      locations[type] = null;
-      calculateRoute();
-      clearTimeout(timeout);
-
-      const query = input.value.trim();
-      if (query.length < 3) {
-        list.style.display = "none";
-        return;
-      }
-
-      list.innerHTML = "<div class='suggestion-item' style='color:#64748b;'>Hledám adresu...</div>";
-      list.style.display = "block";
-
-      timeout = setTimeout(async function() {
-        try {
-          const suggestUrl = ARC_BASE + "/suggest?text=" + encodeURIComponent(query) + "&countryCode=CZE&location=14.10,50.14&maxSuggestions=8&f=json";
-          const res = await fetch(suggestUrl);
-          const data = await res.json();
-
-          list.innerHTML = "";
-          if (!data.suggestions || data.suggestions.length === 0) {
-            list.innerHTML = "<div class='suggestion-item' style='color:#64748b;'>Adresa nenalezena, zkuste napsat i město</div>";
-            return;
-          }
-
-          data.suggestions.forEach(function(sug) {
-            const cleanText = sug.text.replace(/,\s*CZE$/i, "");
-            const parts = cleanText.split(",");
-            const mainTitle = parts[0] ? parts[0].trim() : cleanText;
-            const subTitle = parts.slice(1).join(",").trim();
-
-            const item = document.createElement("div");
-            item.className = "suggestion-item";
-
-            const strongEl = document.createElement("strong");
-            strongEl.textContent = mainTitle;
-            const spanEl = document.createElement("span");
-            spanEl.className = "suggestion-sub";
-            spanEl.textContent = subTitle;
-
-            item.appendChild(strongEl);
-            item.appendChild(spanEl);
-
-            item.addEventListener("click", async function() {
-              input.value = cleanText;
-              list.style.display = "none";
-
-              try {
-                const geoUrl = ARC_BASE + "/findAddressCandidates?SingleLine=" + encodeURIComponent(sug.text) + "&magicKey=" + encodeURIComponent(sug.magicKey) + "&countryCode=CZE&maxLocations=1&f=json";
-                const geoRes = await fetch(geoUrl);
-                const geoData = await geoRes.json();
-
-                if (geoData.candidates && geoData.candidates.length > 0) {
-                  const cand = geoData.candidates[0];
-                  const isPrague = cleanText.toLowerCase().includes("praha") || cleanText.toLowerCase().includes("prague");
-
-                  locations[type] = {
-                    address: cleanText,
-                    lon: cand.location.x,
-                    lat: cand.location.y,
-                    isPrague: isPrague
-                  };
-                  calculateRoute();
-                }
-              } catch (err) {
-                console.error(err);
-              }
-            });
-
-            list.appendChild(item);
-          });
-
-          list.style.display = "block";
-        } catch (e) {
-          list.innerHTML = "<div class='suggestion-item' style='color:#ef4444;'>Chyba připojení k mapám</div>";
-        }
-      }, 300);
-    });
-
-    document.addEventListener("click", function(e) {
-      if (e.target !== input && !list.contains(e.target)) {
-        list.style.display = "none";
-      }
-    });
-  }
-
-  setupAutocomplete("pickup", "pickup-suggestions", "pickup");
-  setupAutocomplete("dropoff", "dropoff-suggestions", "dropoff");
-
-  const whenSelect = document.getElementById("when");
-  const tomorrowGroup = document.getElementById("tomorrow-time-group");
-  const customGroup = document.getElementById("custom-datetime-group");
-
-  whenSelect.addEventListener("change", function() {
-    tomorrowGroup.classList.add("hidden");
-    customGroup.classList.add("hidden");
-
-    if (whenSelect.value === "tomorrow") {
-      tomorrowGroup.classList.remove("hidden");
-    } else if (whenSelect.value === "custom") {
-      customGroup.classList.remove("hidden");
-    }
-    calculateRoute();
-  });
-
-  async function calculateRoute() {
-    const priceBox = document.getElementById("price-box");
-    const summaryEl = document.getElementById("route-summary");
-    const amountEl = document.getElementById("price-amount");
-
-    if (!locations.pickup || !locations.dropoff) {
-      calculatedDistanceKm = null;
-      calculatedPriceCzk = null;
-      priceBox.classList.remove("active");
-      summaryEl.textContent = "Vyberte obě adresy z našeptávače pro automatický výpočet kilometrů a ceny.";
-      amountEl.textContent = "—";
-      return;
-    }
-
-    summaryEl.textContent = "Počítám délku trasy...";
-
-    try {
-      const osrmUrl = P + HOST_OSRM + "/route/v1/driving/" + locations.pickup.lon + "," + locations.pickup.lat + ";" + locations.dropoff.lon + "," + locations.dropoff.lat + "?overview=false";
-      const res = await fetch(osrmUrl);
-      const data = await res.json();
-
-      if (data.routes && data.routes.length > 0) {
-        const meters = data.routes[0].distance;
-        const km = Math.max(1, Math.round((meters / 1000) * 10) / 10);
-        calculatedDistanceKm = km;
-
-        const bothInPrague = locations.pickup.isPrague && locations.dropoff.isPrague;
-        const isExpress = whenSelect.value === "express";
-        let basePrice = 0;
-        let routeTypeText = "";
-
-        if (bothInPrague) {
-          basePrice = 250;
-          routeTypeText = "Trasa po Praze (" + km + " km) – paušál 250 Kč";
-        } else {
-          basePrice = Math.max(350, Math.round(km * 22));
-          routeTypeText = "Trasa mimo Prahu (" + km + " km × 22 Kč, min. 350 Kč)";
-        }
-
-        const expressFee = isExpress ? 100 : 0;
-        const total = basePrice + expressFee;
-        calculatedPriceCzk = total;
-
-        priceBox.classList.add("active");
-        summaryEl.textContent = routeTypeText + (isExpress ? " + 100 Kč expres" : "");
-        amountEl.textContent = total + " Kč";
-      } else {
-        throw new Error("Trasa nenalezena");
-      }
-    } catch (e) {
-      summaryEl.textContent = "Nepodařilo se automaticky změřit trasu, cenu vám potvrdíme obratem po odeslání.";
-      amountEl.textContent = "Dle ceníku";
-    }
-  }
-
-  function sendOrder(method) {
-    const name = document.getElementById("name").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const pickup = document.getElementById("pickup").value.trim();
-    const dropoff = document.getElementById("dropoff").value.trim();
-    const note = document.getElementById("note").value.trim();
-
-    if (!name || !phone || !pickup || !dropoff) {
-      alert("Vyplňte prosím jméno, telefon a obě adresy (odkud a kam).");
-      return;
-    }
-
-    let whenText = "Ihned (expresně)";
-    if (whenSelect.value === "tomorrow") {
-      const t = document.getElementById("tomorrow-time").value;
-      whenText = "Zítra v " + (t || "upřesním");
-    } else if (whenSelect.value === "custom") {
-      const dt = document.getElementById("custom-datetime").value;
-      whenText = dt ? "Jiný termín: " + dt.replace("T", " ") : "Jiný termín";
-    }
-
-    const priceInfo = calculatedPriceCzk
-      ? calculatedPriceCzk + " Kč (" + calculatedDistanceKm + " km)"
-      : "Dle ceníku (ručně zadaná adresa)";
-
-    const message =
-      "Dobrý den, chci objednat přepravu Šup TO:\n" +
-      "• Jméno: " + name + "\n" +
-      "• Telefon: " + phone + "\n" +
-      "• Odkud: " + pickup + "\n" +
-      "• Kam: " + dropoff + "\n" +
-      "• Kdy: " + whenText + "\n" +
-      "• Odhadovaná cena: " + priceInfo + "\n" +
-      "• Popis balíku: " + (note || "neuvedeno");
-
-    if (method === "whatsapp") {
-      window.open(P + HOST_WA + "/420724293086?text=" + encodeURIComponent(message), "_blank");
-    } else {
-      window.location.href = "mailto:" + EM + "?subject=" + encodeURIComponent("Objednávka přepravy Šup TO - " + name) + "&body=" + encodeURIComponent(message);
-    }
-  }
-</script>
-</body>
-</html>
+  const PHONE_WHATSAPP = "420724293086"; // Vaše číslo ve formátu 420...
