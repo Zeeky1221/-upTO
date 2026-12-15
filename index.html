@@ -3,266 +3,427 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoDíly &amp; Nářadí Kladno – Autodíly, oleje a nářadí</title>
+  <title>Řezač odveze vše | Rychlý odvoz suti, odpadu a materiálu</title>
+  <meta name="description" content="Profesionální odvoz suti, stavebního odpadu, starého nábytku i vyklízení prostor. Rychlé jednání a férové ceny. Volejte 602 543 694." />
   <style>
-    :root { --green: #16a34a; --green-hover: #15803d; --red: #dc2626; --dark: #111827; --text: #1f2937; --muted: #6b7280; --bg: #f4f5f7; --white: #ffffff; --border: #e5e7eb; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); line-height: 1.45; }
-    .top-strip { background: #1f2937; color: #e5e7eb; font-size: 12px; padding: 7px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .header { background: var(--white); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    .header-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .logo { font-size: 22px; font-weight: 900; color: var(--dark); text-decoration: none; }
-    .logo span { color: var(--green); }
-    .search-wrap { flex: 1; min-width: 240px; max-width: 520px; display: flex; }
-    .search-wrap input { width: 100%; padding: 10px 14px; border: 2px solid var(--green); border-right: none; border-radius: 8px 0 0 8px; font-size: 14px; outline: none; }
-    .search-wrap button { background: var(--green); color: #fff; border: none; padding: 0 18px; border-radius: 0 8px 8px 0; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .header-actions { display: flex; gap: 10px; align-items: center; }
-    .btn-vin-nav { background: #f3f4f6; color: var(--dark); text-decoration: none; font-size: 13px; font-weight: 700; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); }
-    .btn-cart-nav { background: var(--green); color: #fff; text-decoration: none; font-size: 14px; font-weight: 800; padding: 10px 16px; border-radius: 8px; }
-    .shop-layout { max-width: 1240px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 860px) { .shop-layout { grid-template-columns: 1fr; } }
-    .sidebar { background: var(--white); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-    .sidebar-title { background: #f9fafb; padding: 12px 16px; font-size: 13px; font-weight: 800; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); }
-    .cat-list { list-style: none; }
-    .cat-btn { width: 100%; text-align: left; background: none; border: none; border-bottom: 1px solid #f3f4f6; padding: 12px 16px; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; }
-    .cat-btn:hover { background: #f9fafb; color: var(--green); }
-    .cat-btn.active { background: #f0fdf4; color: var(--green); font-weight: 800; border-left: 4px solid var(--green); }
-    .sidebar-promo { padding: 16px; background: #f0fdf4; border-top: 1px solid #bbf7d0; font-size: 13px; }
-    .sidebar-promo strong { display: block; color: #166534; margin-bottom: 4px; }
-    .sidebar-promo a { display: inline-block; margin-top: 8px; background: var(--green); color: #fff; text-decoration: none; font-weight: 700; padding: 7px 12px; border-radius: 6px; font-size: 12px; }
-    .catalog-header { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .catalog-header h1 { font-size: 22px; font-weight: 800; color: var(--dark); }
-    .sort-select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff; }
-    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 14px; margin-bottom: 32px; }
-    .p-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
-    .badges { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 3; }
-    .badge-discount { background: var(--red); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 4px; width: fit-content; }
-    .badge-sale { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; width: fit-content; }
-    .p-img-box { height: 165px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 12px; }
-    .p-img-box img { max-width: 100%; max-height: 155px; object-fit: contain; }
-    .p-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 6px; line-height: 1.35; }
-    .p-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-    .p-stock { font-size: 12px; font-weight: 700; color: var(--green); margin-bottom: 10px; }
-    .p-bottom { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #f3f4f6; padding-top: 10px; }
-    .p-old { font-size: 12px; color: #9ca3af; text-decoration: line-through; display: block; }
-    .p-price { font-size: 18px; font-weight: 900; color: var(--dark); }
-    .btn-buy { background: var(--green); color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .bottom-boxes { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; margin-bottom: 40px; }
-    @media (max-width: 820px) { .bottom-boxes { grid-template-columns: 1fr; } }
-    .panel { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
-    .panel h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
-    .panel p.sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-    .empty-cart { background: #f9fafb; border: 1px dashed #d1d5db; padding: 18px; border-radius: 8px; text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .cart-line { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f3f4f6; font-size: 13px; }
-    .del-x { background: #fee2e2; color: #dc2626; border: none; width: 22px; height: 22px; border-radius: 4px; font-weight: 800; cursor: pointer; margin-left: 8px; }
-    .sum-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; margin: 14px 0; }
-    .sum-box strong { font-size: 22px; color: #166534; }
-    .fg { margin-bottom: 10px; }
-    .fg label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-    .fg input, .fg select, .fg textarea { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn-order { width: 100%; background: var(--green); color: #fff; border: none; padding: 14px; border-radius: 8px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 6px; }
-    .btn-vin { width: 100%; background: var(--dark); color: #fff; border: none; padding: 13px; border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 6px; }
-    footer { background: var(--dark); color: #9ca3af; padding: 28px 20px; text-align: center; font-size: 12px; }
-    footer strong { color: #fff; }
-    footer p { margin-bottom: 5px; }
+    :root {
+      --primary: #eab308;
+      --primary-hover: #ca8a04;
+      --dark: #111827;
+      --dark-soft: #1f2937;
+      --text: #374151;
+      --muted: #6b7280;
+      --bg: #f9fafb;
+      --white: #ffffff;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Horní lišta */
+    .top-bar {
+      background-color: var(--dark);
+      color: var(--white);
+      font-size: 13px;
+      padding: 8px 20px;
+      text-align: center;
+    }
+
+    .top-bar span {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Navigace */
+    header {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--dark);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--primary-hover);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary-hover);
+    }
+
+    .btn-call {
+      background-color: var(--primary);
+      color: var(--dark) !important;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-call:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hlavní sekce (Hero) */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-soft) 100%);
+      color: var(--white);
+      padding: 70px 20px;
+    }
+
+    .hero-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(234, 179, 8, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      line-height: 1.15;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #d1d5db;
+      margin-bottom: 30px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn-large {
+      padding: 15px 28px;
+      font-size: 17px;
+      border-radius: 10px;
+    }
+
+    .btn-outline {
+      border: 2px solid #4b5563;
+      color: var(--white);
+      padding: 13px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: border-color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Ilustrace dodávky */
+    .van-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .van-svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      filter: drop-shadow(0 15px 25px rgba(0,0,0,0.4));
+    }
+
+    .van-caption {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #9ca3af;
+      font-weight: 600;
+    }
+
+    /* Sekce služeb */
+    .section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 70px 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 50px auto;
+    }
+
+    .section-header h2 {
+      font-size: 32px;
+      color: var(--dark);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background-color: #fef9c3;
+      color: var(--primary-hover);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Výhody */
+    .benefits {
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .benefit-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .check {
+      background-color: var(--primary);
+      color: var(--dark);
+      font-weight: 900;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Kontakt CTA box */
+    .cta-box {
+      background-color: var(--dark);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 50px 30px;
+      text-align: center;
+      margin: 40px auto;
+    }
+
+    .cta-box h2 {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .cta-box p {
+      color: #d1d5db;
+      max-width: 600px;
+      margin: 0 auto 28px auto;
+      font-size: 17px;
+    }
+
+    .phone-big {
+      display: inline-block;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--dark);
+      background-color: var(--primary);
+      padding: 16px 34px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .phone-big:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* Patička */
+    footer {
+      background-color: #0b0f19;
+      color: #9ca3af;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 14px;
+    }
+
+    footer strong {
+      color: var(--white);
+    }
+
+    @media (max-width: 860px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero p {
+        margin: 0 auto 28px auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .hero h1 {
+        font-size: 34px;
+      }
+      nav {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="top-strip">
-  <div>📍 Osobní odběr: Kladno &amp; Unhošť • Zásilkovna po celé ČR</div>
-  <div>✉️ autodily98@seznam.cz • ☎️ 724 293 086</div>
-</div>
 
-<header class="header">
-  <div class="header-inner">
-    <a href="#" class="logo">AutoDíly<span>Kladno</span>.cz</a>
-    <div class="search-wrap">
-      <input type="text" id="searchInput" placeholder="Hledat díl, olej, nářadí nebo model auta..." onkeyup="renderProducts()" />
-      <button type="button" onclick="renderProducts()">Hledat</button>
-    </div>
-    <div class="header-actions">
-      <a href="#vin-sekce" class="btn-vin-nav">🔍 Poptávka dle VIN</a>
-      <a href="#pokladna" class="btn-cart-nav">🛒 Košík (<span id="topCount">0</span>)</a>
-    </div>
+  <!-- Horní informační lišta -->
+  <div class="top-bar">
+    Rychlý odvoz materiálu a vyklízení • <span>Volejte ihned: 602 543 694</span>
   </div>
-</header>
 
-<div class="shop-layout">
-  <aside class="sidebar">
-    <div class="sidebar-title">Kategorie zboží</div>
-    <ul class="cat-list">
-      <li><button class="cat-btn active" onclick="filterCat('all', 'Vše v nabídce & výprodej', this)"><span>🔥 Vše v nabídce</span><span>›</span></button></li>
-      <li><button class="cat-btn" onclick="filterCat('brzdy', 'Brzdové sady a kapaliny', this)"><span>🛑 Brzdové sady</span><span>›</span></button></li>
-      <li><button class="cat-btn" onclick="filterCat('oleje', 'Motorové oleje a filtry', this)"><span>🛢️ Oleje a filtry</span><span>›</span></button></li>
-      <li><button class="cat-btn" onclick="filterCat('naradi', 'Dílenské nářadí a vybavení', this)"><span>🧰 Dílenské nářadí</span><span>›</span></button></li>
-      <li><button class="cat-btn" onclick="filterCat('baterie', 'Autobaterie Varta / Bosch', this)"><span>🔋 Autobaterie</span><span>›</span></button></li>
-      <li><button class="cat-btn" onclick="filterCat('ostatni', 'Podvozek, stěrače a žárovky', this)"><span>🔧 Podvozek &amp; doplňky</span><span>›</span></button></li>
-    </ul>
-    <div class="sidebar-promo">
-      <strong>Nenašli jste svůj díl?</strong>
-      Pošlete nám VIN kód auta a naceníme jakýkoliv díl se slevou 20–40 %.
-      <a href="#vin-sekce">Nacenit podle VIN</a>
+  <!-- Hlavička -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Řezač <span>odveze vše</span></a>
+      <nav>
+        <a href="#sluzby">Co odvážíme</a>
+        <a href="#vyhody">Proč my</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a href="tel:+420602543694" class="btn-call">📞 602 543 694</a>
     </div>
-  </aside>
+  </header>
 
-  <main>
-    <div class="catalog-header">
-      <h1 id="catHeading">Vše v nabídce &amp; výprodej</h1>
-      <select id="sortSelect" class="sort-select" onchange="renderProducts()">
-        <option value="default">Doporučené položky</option>
-        <option value="cheap">Od nejlevnějšího</option>
-        <option value="expensive">Od nejdražšího</option>
-      </select>
-    </div>
-
-    <div id="productGrid" class="product-grid"></div>
-
-    <div class="bottom-boxes">
-      <div id="pokladna" class="panel">
-        <h2>🛒 Dokončení objednávky</h2>
-        <p class="sub">Zboží v košíku odešlete jedním kliknutím. Platba při převzetí nebo převodem.</p>
-        <div id="cartItems"><div class="empty-cart">Košík je prázdný. Klikněte u produktu na zelené tlačítko „Koupit“.</div></div>
-        <div class="sum-box"><span>Celkem k úhradě:</span><strong id="totalAmount">0 Kč</strong></div>
-
-        <form id="orderForm" method="POST" onsubmit="return prepareOrder()">
-          <input type="hidden" name="access_key" value="310231ba-825f-4abe-8148-22074040fa66" />
-          <input type="hidden" name="subject" value="Nová objednávka – AutoDíly Kladno" />
-          <input type="hidden" name="Objednane_zbozi" id="hiddenItems" />
-          <input type="hidden" name="Celkova_cena" id="hiddenTotal" />
-          <div class="two-col">
-            <div class="fg"><label>Jméno a příjmení *</label><input type="text" name="Zakaznik" required placeholder="Jan Novák" /></div>
-            <div class="fg"><label>Telefon *</label><input type="tel" name="Telefon" required placeholder="777 123 456" /></div>
-          </div>
-          <div class="two-col">
-            <div class="fg"><label>E-mail *</label><input type="email" name="Email" required placeholder="jan@email.cz" /></div>
-            <div class="fg"><label>VIN vozu (pro kontrolu)</label><input type="text" name="VIN" placeholder="TMB..." /></div>
-          </div>
-          <div class="fg">
-            <label>Doprava a platba *</label>
-            <select name="Doprava">
-              <option value="Osobní odběr Kladno / Unhošť (zdarma)">Osobní odběr Kladno / Unhošť (zdarma)</option>
-              <option value="Zásilkovna výdejní místo (+89 Kč)">Zásilkovna výdejní místo (+89 Kč)</option>
-              <option value="Zásilkovna dobírka (+119 Kč)">Zásilkovna dobírka (+119 Kč)</option>
-            </select>
-          </div>
-          <div class="fg"><label>Adresa / pobočka Zásilkovny / poznámka</label><input type="text" name="Adresa" placeholder="Zásilkovna Kladno..." /></div>
-          <button type="submit" class="btn-order">Závazně objednat</button>
-        </form>
+  <!-- Hlavní úvodní sekce -->
+  <section class="hero">
+    <div class="hero-container">
+      <div>
+        <div class="badge">Spolehlivá autodoprava a vyklízení</div>
+        <h1>Řezač <span>odveze vše</span> – rychle, levně a bez starostí</h1>
+        <p>Potřebujete se zbavit stavební suti, starého nábytku, železa nebo vyklidit sklep či garáž? Přijedeme dodávkou, naložíme a vše ekologicky odvezeme.</p>
+        <div class="hero-actions">
+          <a href="tel:+420602543694" class="btn-call btn-large">📞 Zavolat: 602 543 694</a>
+          <a href="#sluzby" class="btn-outline">Zobrazit služby</a>
+        </div>
       </div>
 
-      <div id="vin-sekce" class="panel">
-        <h2>🔍 Nacenění dílů podle VIN</h2>
-        <p class="sub">Napište VIN kód a díly, které sháníte. Obratem pošleme cenu na e-mail.</p>
-        <form id="vinForm" method="POST">
-          <input type="hidden" name="access_key" value="310231ba-825f-4abe-8148-22074040fa66" />
-          <input type="hidden" name="subject" value="VIN poptávka – AutoDíly Kladno" />
-          <div class="fg"><label>VIN kód vozidla *</label><input type="text" name="VIN_kod" required placeholder="TMBJJ7NE5G0123456" /></div>
-          <div class="fg"><label>Auto a motorizace</label><input type="text" name="Vozidlo" placeholder="Škoda Octavia III 2.0 TDI" /></div>
-          <div class="fg"><label>Poptávané díly *</label><textarea name="Poptavka" rows="3" required placeholder="Přední kotouče + destičky ATE, olej 5W-30..."></textarea></div>
-          <div class="fg"><label>Váš e-mail nebo telefon *</label><input type="text" name="Kontakt" required placeholder="vas@email.cz / 777 123 456" /></div>
-          <button type="submit" class="btn-vin">Odeslat poptávku</button>
-        </form>
-      </div>
-    </div>
-  </main>
-</div>
-
-<footer>
-  <p><strong>AutoDíly &amp; Nářadí Kladno</strong> • Prodej autodílů, olejů a dílenského vybavení</p>
-  <p>Provozovatel: Vaše Jméno a Příjmení • IČO: Doplníte po registraci • Neplátce DPH • E-mail: autodily98@seznam.cz</p>
-</footer>
-<script>
-  var currentCat = "all";
-  var cart = [];
-
-  var products = [
-    { id: 1, category: "brzdy", code: "ATE-OCT3-P", name: "Přední brzdová sada ATE – Škoda Octavia III / Golf VII", desc: "2x kotouč 312 mm + brzdové destičky ATE.", price: 2890, oldPrice: 3950, icon: "🛑", brand: "ATE", image: "" },
-    { id: 2, category: "brzdy", code: "TRW-OCT2-Z", name: "Zadní brzdová sada TRW – Octavia II / Passat B6", desc: "2x zadní kotouč + sada destiček TRW se šrouby.", price: 1850, oldPrice: 2590, icon: "🛑", brand: "TRW", image: "" },
-    { id: 3, category: "brzdy", code: "BREMBO-FAB-P", name: "Přední brzdová sada Brembo – Fabia II / III / Rapid", desc: "2x ventilovaný kotouč 256 mm + destičky Brembo.", price: 1690, oldPrice: 2350, icon: "🛑", brand: "Brembo", image: "" },
-    { id: 4, category: "brzdy", code: "ATE-KAP-1L", name: "Brzdová kapalina ATE SL.6 DOT 4 (1 litr)", desc: "Kapalina pro vozy se systémy ABS, ESP a ASR.", price: 240, oldPrice: 350, icon: "💧", brand: "ATE", image: "" },
-    { id: 5, category: "oleje", code: "MANN-SET-TDI", name: "Servisní sada Castrol 5W-30 (5L) + 4 filtry MANN", desc: "Olejový, vzduchový, kabinový a palivový filtr + 5L oleje.", price: 1890, oldPrice: 2590, icon: "🛢️", brand: "Castrol / MANN", image: "" },
-    { id: 6, category: "oleje", code: "SHELL-5W30-5L", name: "Motorový olej Shell Helix Ultra ECT C3 5W-30 (5L)", desc: "Syntetický olej s ochranou DPF (VW 504.00/507.00).", price: 990, oldPrice: 1450, icon: "🛢️", brand: "Shell", image: "" },
-    { id: 7, category: "oleje", code: "INA-ROZVODY", name: "Sada rozvodů s vodní pumpou INA – 2.0 TDI CR", desc: "Kompletní rozvody vč. vodní pumpy, kladek a řemene.", price: 3690, oldPrice: 5190, icon: "⚙️", brand: "INA", image: "" },
-    { id: 8, category: "naradi", code: "SW-GOLA-108", name: "Profesionální Gola sada 108 dílů (1/2 a 1/4) CrV", desc: "Dílenský kufr, ráčny, ořechy a bity Torx/Imbus.", price: 1650, oldPrice: 2290, icon: "🧰", brand: "SW-Stahl", image: "" },
-    { id: 9, category: "naradi", code: "MOM-28-210", name: "Momentový klíč 1/2 (28–210 Nm) s certifikátem", desc: "Přesný momenťák na utahování kol a podvozku.", price: 890, oldPrice: 1290, icon: "🔧", brand: "BGS", image: "" },
-    { id: 10, category: "naradi", code: "HEVER-2.5T", name: "Nízkoprofilový hydraulický hever 2,5 t", desc: "Pojízdný dílenský zvedák (zdvih 85–385 mm).", price: 1490, oldPrice: 1990, icon: "🏗️", brand: "Profi Tool", image: "" },
-    { id: 11, category: "naradi", code: "AKU-UTAHOVAK", name: "Aku rázový utahovák 1/2 (450 Nm) + 2x baterie", desc: "Silný utahovák na kola v kufru vč. nabíječky a ořechů.", price: 2490, oldPrice: 3490, icon: "⚡", brand: "Profi Power", image: "" },
-    { id: 12, category: "baterie", code: "VARTA-74AH", name: "Autobaterie Varta Blue Dynamic 12V 74Ah 680A", desc: "Bezúdržbová baterie pro naftové i benzínové vozy.", price: 2150, oldPrice: 2790, icon: "🔋", brand: "VARTA", image: "" },
-    { id: 13, category: "baterie", code: "VARTA-AGM-70", name: "Autobaterie Varta Silver AGM 12V 70Ah (Start-Stop)", desc: "AGM baterie pro moderní vozy se Start-Stop.", price: 3290, oldPrice: 4390, icon: "🔋", brand: "VARTA AGM", image: "" },
-    { id: 14, category: "ostatni", code: "BOSCH-AERO", name: "Sada předních stěračů Bosch Aerotwin (dle vozu)", desc: "Bezramínkové stěrače. Model auta napište do poznámky.", price: 590, oldPrice: 820, icon: "🌧️", brand: "BOSCH", image: "" },
-    { id: 15, category: "ostatni", code: "LEM-TYCKY", name: "Sada předních stabilizačních tyček Lemförder (pár)", desc: "Prvovýrobní kvalita pro Octavia / Golf / Passat.", price: 890, oldPrice: 1250, icon: "🔩", brand: "Lemförder", image: "" }
-  ];
-
-  function filterCat(cat, title, btn) {
-    currentCat = cat;
-    document.getElementById("catHeading").textContent = title;
-    var btns = document.querySelectorAll(".cat-btn");
-    for (var i = 0; i < btns.length; i++) { btns[i].classList.remove("active"); }
-    btn.classList.add("active");
-    renderProducts();
-  }
-
-  function renderProducts() {
-    var q = document.getElementById("searchInput").value.toLowerCase().trim();
-    var sort = document.getElementById("sortSelect").value;
-    var list = products.slice();
-    if (sort === "cheap") { list.sort(function(a, b) { return a.price - b.price; }); }
-    if (sort === "expensive") { list.sort(function(a, b) { return b.price - a.price; }); }
-    var out = "";
-    for (var i = 0; i < list.length; i++) {
-      var p = list[i];
-      var okCat = (currentCat === "all" || p.category === currentCat);
-      var okQ = (p.name.toLowerCase().indexOf(q) !== -1 || p.desc.toLowerCase().indexOf(q) !== -1 || p.code.toLowerCase().indexOf(q) !== -1 || p.brand.toLowerCase().indexOf(q) !== -1);
-      if (okCat && okQ) {
-        var disc = Math.round((1 - (p.price / p.oldPrice)) * 100);
-        var media = p.image ? "<img src='" + p.image + "' alt='" + p.name + "' />" : "<div style='font-size:48px'>" + p.icon + "</div><div style='font-size:11px;font-weight:800;color:#6b7280;margin-top:4px'>" + p.brand + "</div>";
-        out += "<div class='p-card'><div class='badges'><span class='badge-discount'>-" + disc + " %</span><span class='badge-sale'>SKLADOVÁ AKCE</span></div><div class='p-img-box'>" + media + "</div><div><div class='p-title'>" + p.name + "</div><div class='p-desc'>" + p.desc + "</div></div><div><div class='p-stock'>✔ Skladem (odběr / do 24h)</div><div class='p-bottom'><div><span class='p-old'>" + p.oldPrice + " Kč</span><span class='p-price'>" + p.price + " Kč</span></div><button type='button' class='btn-buy' onclick='addCart(" + p.id + ")'>Koupit</button></div></div></div>";
-      }
-    }
-    if (out === "") { out = "<div class='empty-cart' style='grid-column:1/-1'>Nic nenalezeno. Zadejte poptávku podle VIN níže.</div>"; }
-    document.getElementById("productGrid").innerHTML = out;
-  }
-
-  function addCart(id) {
-    for (var i = 0; i < products.length; i++) { if (products[i].id === id) { cart.push(products[i]); break; } }
-    refreshCart();
-  }
-
-  function delCart(idx) { cart.splice(idx, 1); refreshCart(); }
-
-  function refreshCart() {
-    document.getElementById("topCount").textContent = cart.length;
-    var box = document.getElementById("cartItems");
-    var sum = 0;
-    if (cart.length === 0) {
-      box.innerHTML = "<div class='empty-cart'>Košík je prázdný. Klikněte u produktu na zelené tlačítko „Koupit“.</div>";
-      document.getElementById("totalAmount").textContent = "0 Kč";
-      return;
-    }
-    var h = "";
-    for (var i = 0; i < cart.length; i++) {
-      sum = sum + cart[i].price;
-      h += "<div class='cart-line'><span>" + cart[i].name + "</span><span style='white-space:nowrap'><strong>" + cart[i].price + " Kč</strong><button type='button' class='del-x' onclick='delCart(" + i + ")'>×</button></span></div>";
-    }
-    box.innerHTML = h;
-    document.getElementById("totalAmount").textContent = sum + " Kč";
-  }
-
-  function prepareOrder() {
-    if (cart.length === 0) { alert("Nejprve vložte do košíku alespoň jednu položku."); return false; }
-    var sum = 0; var list = "";
-    for (var i = 0; i < cart.length; i++) { sum += cart[i].price; list += (i + 1) + ". " + cart[i].name + " (" + cart[i].price + " Kč) | "; }
-    document.getElementById("hiddenItems").value = list;
-    document.getElementById("hiddenTotal").value = sum + " Kč";
-    return true;
-  }
-
-  var targetUrl = "https://api." + "web3forms.com" + "/submit";
-  document.getElementById("orderForm").action = targetUrl;
-  document.getElementById("vinForm").action = targetUrl;
-  renderProducts();
-</script>
-</body>
-</html>
+      <!-- Grafika dodávky -->
+      <div class="van-card">
+        <svg class="van-svg" viewBox="0 0 500 260" xmlns="http://w3.org">
+          <!-- Stín pod dodávkou -->
+          <ellipse cx="250" cy="232" rx="215" ry="12" fill="rgba(0,0,0,0.45)" />
+          <!-- Karoserie dodávky -->
+          <path d="M40 70 C40 58, 50 50, 62 50 L315 50 C330 50, 342 58, 352 72 L392 125 L445 138 C458 142, 465 152, 465 166 L465 198 C465 206, 458 212, 450 212 L40 212 C32 212, 26 206, 26 198 L26 84 C26 76, 32 70, 40 70 Z" fill="#ffffff" />
+          <!-- Žlutý firemní pruh -->
+          <path d="M26 155 L465 155 L465 182 L26 182 Z" fill="#eab308" />
+          <!-- Okno kabiny -->
+          <path d="M325 68 L345 68 L382 122 L325 122 Z" fill="#1f2937" />
+          <!-- Boční prolis -->
+          <rect x="52" y="75" width="250" height="65" rx="6" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="2" />
